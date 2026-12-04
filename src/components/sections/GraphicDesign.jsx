@@ -54,7 +54,7 @@ const GraphicDesign = () => {
         className="mb-16"
       >
         <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500 mb-4">04 // Design</h2>
-        <h3 className="text-4xl md:text-5xl font-medium tracking-tight text-slate-950">UI/UX & Graphic Design</h3>
+        <h3 className="text-4xl md:text-5xl font-medium tracking-tight text-white">UI/UX & Graphic Design</h3>
         <p className="text-slate-500 mt-4 max-w-xl">A collection of my UI/UX and graphic design work including web interfaces, event posters, social media creatives, and digital assets.</p>
       </motion.div>
 
@@ -69,7 +69,7 @@ const GraphicDesign = () => {
                   style={{ backgroundImage: `url(${design.image})`, backgroundColor: '#1a1a1a' }}
                 ></div>
               ) : (
-                <div className="absolute inset-0 bg-slate-100 group-hover:bg-violet-50 transition-colors duration-500"></div>
+                <div className="absolute inset-0 bg-white/[.06] group-hover:bg-cyan-300/[.07] transition-colors duration-500"></div>
               )}
               
               {/* Overlay for text readability */}
@@ -77,10 +77,10 @@ const GraphicDesign = () => {
               
               {/* Content */}
               <div className="relative z-10 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                <div className="text-xs uppercase tracking-widest text-violet-300 mb-2">{design.category}</div>
+                <div className="text-xs uppercase tracking-widest text-fuchsia-300 mb-2">{design.category}</div>
                 <h4 className="text-xl font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity">{design.title}</h4>
                 {design.link && (
-                  <div className="mt-4 flex items-center text-sm font-medium text-white/60 group-hover:text-[#00f0ff] transition-colors">
+                  <div className="mt-4 flex items-center text-sm font-medium text-white/60 group-hover:text-cyan-300 transition-colors">
                     View Project <span className="ml-2">→</span>
                   </div>
                 )}
@@ -88,7 +88,7 @@ const GraphicDesign = () => {
             </>
           );
 
-          const cardClasses = `glass-card p-6 flex flex-col justify-end relative overflow-hidden group hover:border-violet-200/40 ${
+          const cardClasses = `glass-card p-6 flex flex-col justify-end relative overflow-hidden group hover:border-cyan-300/25/40 ${
             design.aspect || 'aspect-[3/4]'
           }`;
 
