@@ -14,7 +14,7 @@ const Skills = () => (
   <section id="skills" className="section-padding">
     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12">
       <p className="eyebrow">06 / Toolset</p>
-      <h2 className="section-heading">Tools I use to make things happen<span className="text-violet-700">.</span></h2>
+      <h2 className="section-heading">Tools I use to make things happen<span className="text-cyan-300">.</span></h2>
       <p className="muted-copy mt-4 max-w-2xl leading-7">A practical toolkit across AI, product engineering, data and interface design. I keep learning as the work demands it.</p>
     </motion.div>
 
@@ -24,11 +24,11 @@ const Skills = () => (
         return (
           <motion.div key={category.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .06 }} className="glass-card p-6 md:p-7">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-200 bg-violet-50 text-violet-700"><Icon size={18} /></span>
-              <h3 className="text-sm font-semibold text-slate-800">{category.title}</h3>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-300/[.07] text-cyan-300"><Icon size={18} /></span>
+              <h3 className="text-sm font-semibold text-slate-200">{category.title}</h3>
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
-              {category.skills.map((skill) => <span key={skill} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">{skill}</span>)}
+              {category.skills.map((skill) => <span key={skill} className="rounded-lg border border-white/10 bg-white/[.035] px-3 py-2 text-xs text-slate-300">{skill}</span>)}
             </div>
           </motion.div>
         );
