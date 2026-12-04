@@ -61,10 +61,10 @@ const Projects = () => (
     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
       <div>
         <p className="eyebrow">03 / Selected work</p>
-        <h2 className="section-heading">Things I’m building<span className="text-indigo-300">.</span></h2>
+        <h2 className="section-heading">Things I’m building<span className="text-violet-700">.</span></h2>
         <p className="muted-copy mt-4 max-w-xl leading-7">A selection of products and experiments across AI, security, software engineering and decision support.</p>
       </div>
-      <a href="https://github.com/alchemist-sourav" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-white/60 transition-colors hover:text-indigo-200">Explore GitHub <ArrowUpRight size={16} /></a>
+      <a href="https://github.com/alchemist-sourav" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-violet-700">Explore GitHub <ArrowUpRight size={16} /></a>
     </motion.div>
 
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -85,22 +85,22 @@ const Projects = () => (
             <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-indigo-400/[.07] blur-3xl transition-all duration-500 group-hover:bg-indigo-400/[.13]" />
             <div className="relative flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-200/15 bg-indigo-300/[.07] text-indigo-200"><Icon size={20} /></span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-200 bg-violet-50 text-violet-700"><Icon size={20} /></span>
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-indigo-200/75">{project.label}</p>
-                  <p className="mt-1 text-xs text-white/35">{project.category}</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-violet-700">{project.label}</p>
+                  <p className="mt-1 text-xs text-slate-400">{project.category}</p>
                 </div>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/50 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:border-indigo-200/30 group-hover:text-indigo-200"><ArrowUpRight size={16} /></span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:border-violet-200 group-hover:text-violet-700"><ArrowUpRight size={16} /></span>
             </div>
             <div className="relative mt-auto pt-12">
               <div className="flex items-end justify-between gap-4">
                 <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">{project.title}</h3>
-                <span className="mb-1 hidden text-[10px] uppercase tracking-[.16em] text-white/25 md:inline">0{index + 1}</span>
+                <span className="mb-1 hidden text-[10px] uppercase tracking-[.16em] text-slate-400 md:inline">0{index + 1}</span>
               </div>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/[.48]">{project.description}</p>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">{project.description}</p>
               <div className="mt-6 flex flex-wrap gap-2">
-                {project.tags.map((tag) => <span key={tag} className="rounded-full border border-white/[.09] bg-white/[.025] px-3 py-1.5 text-[10px] font-medium tracking-wide text-white/55">{tag}</span>)}
+                {project.tags.map((tag) => <span key={tag} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[10px] font-medium tracking-wide text-slate-600">{tag}</span>)}
               </div>
             </div>
           </motion.a>
