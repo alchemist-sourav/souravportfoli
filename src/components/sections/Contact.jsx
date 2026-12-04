@@ -52,7 +52,7 @@ const Contact = () => {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-indigo-200/25 bg-violet-50 px-4 py-2.5 text-xs font-semibold text-indigo-100 transition-colors hover:bg-violet-100">View résumé <ArrowUpRight size={14} /></a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-indigo-200/25 bg-violet-50 px-4 py-2.5 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-100">View résumé <ArrowUpRight size={14} /></a>
             <a aria-label="GitHub" href="https://github.com/alchemist-sourav" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all hover:border-violet-200 hover:text-violet-700"><Github size={18} /></a>
             <a aria-label="LinkedIn" href="https://www.linkedin.com/in/souravalchemist" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all hover:border-violet-200 hover:text-violet-700"><Linkedin size={18} /></a>
             <a aria-label="Bitsbee digital profile" href="https://bitsb.ee/sourav.s" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all hover:border-violet-200 hover:text-violet-700"><Link2 size={18} /></a>
