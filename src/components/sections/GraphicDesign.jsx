@@ -53,9 +53,9 @@ const GraphicDesign = () => {
         viewport={{ once: true }}
         className="mb-16"
       >
-        <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-white/40 mb-4">04 // Design</h2>
-        <h3 className="text-4xl md:text-5xl font-medium tracking-tight text-text/90">UI/UX & Graphic Design</h3>
-        <p className="text-white/50 mt-4 max-w-xl">A collection of my UI/UX and graphic design work including web interfaces, event posters, social media creatives, and digital assets.</p>
+        <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500 mb-4">04 // Design</h2>
+        <h3 className="text-4xl md:text-5xl font-medium tracking-tight text-slate-950">UI/UX & Graphic Design</h3>
+        <p className="text-slate-500 mt-4 max-w-xl">A collection of my UI/UX and graphic design work including web interfaces, event posters, social media creatives, and digital assets.</p>
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -69,7 +69,7 @@ const GraphicDesign = () => {
                   style={{ backgroundImage: `url(${design.image})`, backgroundColor: '#1a1a1a' }}
                 ></div>
               ) : (
-                <div className="absolute inset-0 bg-white/[0.03] group-hover:bg-white/[0.08] transition-colors duration-500"></div>
+                <div className="absolute inset-0 bg-slate-100 group-hover:bg-violet-50 transition-colors duration-500"></div>
               )}
               
               {/* Overlay for text readability */}
@@ -77,7 +77,7 @@ const GraphicDesign = () => {
               
               {/* Content */}
               <div className="relative z-10 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                <div className="text-xs uppercase tracking-widest text-[#00f0ff] mb-2">{design.category}</div>
+                <div className="text-xs uppercase tracking-widest text-violet-300 mb-2">{design.category}</div>
                 <h4 className="text-xl font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity">{design.title}</h4>
                 {design.link && (
                   <div className="mt-4 flex items-center text-sm font-medium text-white/60 group-hover:text-[#00f0ff] transition-colors">
@@ -88,7 +88,7 @@ const GraphicDesign = () => {
             </>
           );
 
-          const cardClasses = `glass-card p-6 flex flex-col justify-end relative overflow-hidden group hover:border-white/20 ${
+          const cardClasses = `glass-card p-6 flex flex-col justify-end relative overflow-hidden group hover:border-violet-200/40 ${
             design.aspect || 'aspect-[3/4]'
           }`;
 
