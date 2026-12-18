@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const nodes = [
@@ -25,7 +25,7 @@ export default function Hero() {
           </motion.p>
           <motion.div initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .28 }} className="hero-actions">
             <a className="button-primary" href="#work">Explore selected work <ArrowUpRight size={16} /></a>
-            <a className="button-text" href="#contact">Get in touch <ArrowDownRight size={15} /></a>
+            <a className="button-text" href="#contact">Get in touch <ArrowUpRight size={15} /></a>
           </motion.div>
           <div className="hero-socials">
             <a href="https://github.com/alchemist-sourav" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={16} /></a>
