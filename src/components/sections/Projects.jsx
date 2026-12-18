@@ -1,34 +1,85 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Bot, BrainCircuit, Code2, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import ProjectVisual from './ProjectVisual';
 
 const projects = [
-  { id: 1, title: 'AI Chief of Staff', category: 'Agentic productivity platform', description: 'An AI chief-of-staff platform with a modular tool registry, approval workflows, and dashboard modules for chat, tasks, memory and connected services. The latest reported backend test run passed 384 tests.', tags: ['FastAPI', 'Next.js', 'Groq', 'JWT', 'pytest'], link: 'https://github.com/alchemist-sourav/ai-chief-of-staff', icon: Bot, featured: true },
-  { id: 2, title: 'NEETHI', category: 'AI legal awareness', description: 'A legal-information platform for India, built around document embeddings, vector retrieval and context-grounded answers, with lawyer discovery and legal resources.', tags: ['Next.js', 'FastAPI', 'LangChain', 'ChromaDB'], link: 'https://github.com/alchemist-sourav/NEETHI', icon: BrainCircuit },
-  { id: 3, title: 'OpportunityHunter AI', category: 'Opportunity discovery & matching', description: 'A platform that discovers opportunities and matches them to user profiles, with extraction, verification, SSRF protection and a public explorer. Reached 133 passing backend tests at a project milestone.', tags: ['FastAPI', 'Next.js', 'Supabase', 'Firecrawl'], link: 'https://github.com/alchemist-sourav/OpportunityHunter-AI-', icon: Workflow },
-  { id: 4, title: 'Alchemist OS', category: 'Local-first AI desktop assistant', description: 'An experimental personal AI assistant combining an LLM planner, modular tool registry, voice and vision modules, browser and desktop automation, and SQLite-backed memory. It is an early-stage prototype, with end-to-end integration and CI stabilisation still in progress.', tags: ['Python', 'FastAPI', 'Next.js', 'Groq', 'SQLite', 'Playwright'], link: 'https://github.com/alchemist-sourav/-Alchemist-OS', icon: Bot },
-  { id: 5, title: 'CIVORA', category: 'Civil engineering decision support', description: 'An evolving AI decision-support research concept exploring standards retrieval, risk assessment, cost intelligence and project workflows.', tags: ['Agentic RAG', 'Risk analysis', 'BIM research'], link: 'https://github.com/alchemist-sourav/CIVORA', icon: ShieldCheck },
-  { id: 6, title: 'AI_REDTEAM', category: 'LLM security & evaluation', description: 'An active project exploring automated red-team testing for LLM applications, including adversarial test cases, response evaluation and structured risk reporting.', tags: ['FastAPI', 'PostgreSQL', 'LLM Security'], link: 'https://github.com/alchemist-sourav/AI_REDTEAM', icon: ShieldCheck },
+  {
+    number: '01', title: 'AI Chief of Staff', category: 'AGENTIC SYSTEMS / PRODUCTIVITY',
+    description: 'A personal AI work companion with a modular tool registry, approval gates and connected workflows for tasks, memory and everyday operations.',
+    stack: ['FastAPI', 'Next.js', 'Groq', 'JWT', 'pytest'], visual: 'chief', tone: 'project-card--chief',
+    link: 'https://github.com/alchemist-sourav/ai-chief-of-staff', linkLabel: 'Explore repository',
+    featured: true,
+  },
+  {
+    number: '02', title: 'NEETHI', category: 'LEGAL TECH / RETRIEVAL-AUGMENTED GENERATION',
+    description: 'An AI legal-awareness platform that retrieves relevant passages from Indian legal documents and generates context-grounded answers.',
+    stack: ['LangChain', 'ChromaDB', 'FastAPI', 'Next.js'], visual: 'neethi', tone: 'project-card--neethi',
+    link: 'https://github.com/alchemist-sourav/NEETHI', linkLabel: 'Explore repository',
+  },
+  {
+    number: '03', title: 'OpportunityHunter AI', category: 'DISCOVERY / MATCHING ENGINE',
+    description: 'A discovery platform that extracts, verifies and matches opportunities to user profiles, with SSRF protections and a public explorer.',
+    stack: ['FastAPI', 'Next.js', 'Supabase', 'Firecrawl'], visual: 'opportunity', tone: 'project-card--opportunity',
+    link: 'https://github.com/alchemist-sourav/OpportunityHunter-AI-', linkLabel: 'Explore repository',
+  },
+  {
+    number: '04', title: 'Alchemist OS', category: 'PERSONAL AI / LOCAL-FIRST SYSTEMS',
+    description: 'An experimental desktop assistant architecture combining an LLM planner, tool registry, voice and vision modules, browser automation and SQLite memory.',
+    stack: ['Python', 'FastAPI', 'Groq', 'SQLite', 'Playwright'], visual: 'os', tone: 'project-card--os',
+    link: 'https://github.com/alchemist-sourav/-Alchemist-OS', linkLabel: 'Explore repository',
+    note: 'Early-stage prototype',
+  },
+  {
+    number: '05', title: 'CIVORA', category: 'CIVIL ENGINEERING / DECISION SUPPORT',
+    description: 'A research concept exploring how AI-assisted standards retrieval, risk assessment and cost intelligence could support civil-engineering workflows.',
+    stack: ['Agentic RAG', 'Risk analysis', 'BIM research'], visual: 'civora', tone: 'project-card--civora',
+    link: 'https://github.com/alchemist-sourav/CIVORA', linkLabel: 'Explore repository',
+    note: 'Research concept',
+  },
+  {
+    number: '06', title: 'AI_REDTEAM', category: 'LLM SECURITY / EVALUATION',
+    description: 'An LLM application security assessment platform for configuring targets, running adversarial tests, evaluating responses and generating risk reports.',
+    stack: ['FastAPI', 'PostgreSQL', 'LLM security'], visual: 'redteam', tone: 'project-card--redteam',
+    link: 'https://github.com/alchemist-sourav/AI_REDTEAM', linkLabel: 'Explore repository',
+    note: 'Dashboard in development',
+  },
 ];
 
-export default function Projects() {
+function ProjectCard({ project, index, reduceMotion }) {
   return (
-    <section id="projects" className="section-padding">
-      <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .35 }} className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div><p className="eyebrow">02 / Selected work</p><h2 className="section-heading">Projects & experiments<span className="text-cyan-300">.</span></h2><p className="muted-copy mt-3 max-w-xl text-sm leading-6">A focused selection of systems I’ve built, tested or explored.</p></div>
-        <a href="https://github.com/alchemist-sourav" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 transition-colors hover:text-cyan-200">All repositories <ArrowUpRight size={14} /></a>
-      </motion.div>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        {projects.map((project, index) => { const Icon = project.icon; return (
-          <motion.article key={project.id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .32, delay: index * .035 }} className={`glass-card group flex min-h-[250px] flex-col p-5 sm:p-6 ${project.featured ? 'md:col-span-2' : ''}`}>
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-300/20 bg-cyan-300/[.05] text-cyan-200"><Icon size={17} /></span><div><h3 className="text-base font-semibold text-slate-100">{project.title}</h3><p className="mt-0.5 text-[11px] text-slate-500">{project.category}</p></div></div>
-              <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} repository`} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-slate-500 transition-colors hover:border-cyan-300/30 hover:text-cyan-200"><ArrowUpRight size={15} /></a>
-            </div>
-            <p className="mt-5 max-w-3xl text-[13px] leading-6 text-slate-400">{project.description}</p>
-            <div className="mt-auto flex flex-wrap gap-1.5 pt-5">{project.tags.map((tag) => <span key={tag} className="rounded-md border border-white/[.08] bg-white/[.025] px-2.5 py-1 text-[10px] text-slate-400">{tag}</span>)}</div>
-          </motion.article>
-        ); })}
+    <motion.article
+      className={`project-card ${project.tone} ${project.featured ? 'project-card--featured' : ''}`}
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: .12 }}
+      transition={{ duration: .42, delay: reduceMotion ? 0 : (index % 2) * .06 }}
+    >
+      <ProjectVisual type={project.visual} />
+      <div className="project-content">
+        <div className="project-meta"><span>{project.number} / {project.category}</span>{project.note && <span className="project-note">{project.note}</span>}</div>
+        <div className="project-title-row"><h3>{project.title}</h3><a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} repository`}><ArrowUpRight size={18} /></a></div>
+        <p>{project.description}</p>
+        <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+        <a className="project-link" href={project.link} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ArrowUpRight size={14} /></a>
+      </div>
+    </motion.article>
+  );
+}
+
+export default function Projects() {
+  const reduceMotion = useReducedMotion();
+  return (
+    <section id="work" className="section-block work-section">
+      <div className="page-container">
+        <div className="section-intro">
+          <div><p className="section-kicker">01 / SELECTED WORK</p><h2 className="section-title">A few things I’ve<br /><em>put into the world.</em></h2></div>
+          <p className="section-intro-copy">I like projects that sit at the intersection of AI, useful software and real-world constraints. Here are the systems, prototypes and research ideas I’ve been shaping.</p>
+        </div>
+        <div className="projects-grid">
+          {projects.map((project, index) => <ProjectCard key={project.number} project={project} index={index} reduceMotion={reduceMotion} />)}
+        </div>
+        <div className="work-footnote"><span>MORE EXPERIMENTS, NOTES & CODE</span><a href="https://github.com/alchemist-sourav" target="_blank" rel="noopener noreferrer">Browse GitHub <ArrowUpRight size={14} /></a></div>
       </div>
     </section>
   );
