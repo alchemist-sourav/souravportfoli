@@ -9,7 +9,7 @@ const Footer = () => (
         <a href="https://www.linkedin.com/in/souravalchemist" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400 transition-colors hover:text-cyan-300">LinkedIn <ArrowUpRight size={12} /></a>
         <a href="https://bitsb.ee/sourav.s" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400 transition-colors hover:text-cyan-300">Bitsbee <ArrowUpRight size={12} /></a>
         <a href="mailto:souravs51380@gmail.com" className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400 transition-colors hover:text-cyan-300">Email <ArrowUpRight size={12} /></a>
-        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400 transition-colors hover:text-cyan-300">Résumé <ArrowUpRight size={12} /></a>
+        <a href="mailto:souravs51380@gmail.com?subject=Resume%20request" className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-400 transition-colors hover:text-cyan-300">Résumé on request <ArrowUpRight size={12} /></a>
       </div>
     </div>
   </footer>

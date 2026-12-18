@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://souravportfoli.vercel.app/sitemap.xml
+Sitemap: https://www.alchemiststudio.xyz/sitemap.xml
