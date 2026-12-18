@@ -44,7 +44,7 @@ function App() {
   return (
     <div className="min-h-screen relative">
       <div className="noise-overlay" />
-      <AnimatePresence>{showIntro && <IntroLoader key="portfolio-intro" onSkip={finishIntro} />}</AnimatePresence>
+      <AnimatePresence>{showIntro && <IntroLoader key="portfolio-intro" onSkip={finishIntro} reduceMotion={Boolean(prefersReducedMotion)} />}</AnimatePresence>
       <Navbar />
       <main>
         <Hero />
