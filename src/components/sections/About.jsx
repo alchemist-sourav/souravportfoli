@@ -1,11 +1,11 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Compass, Layers3, Wrench } from 'lucide-react';
+import { Compass, Lightbulb, Code2 } from 'lucide-react';
 
 const principles = [
   { number: '01', icon: Compass, title: 'Start with the problem', copy: 'Understand the people, constraints and actual workflow before deciding what to build.' },
-  { number: '02', icon: Layers3, title: 'Design the whole system', copy: 'Think through data, retrieval, APIs, interfaces, permissions and failure states together.' },
-  { number: '03', icon: Wrench, title: 'Ship, test, improve', copy: 'Turn ideas into usable software, validate the important paths and keep iterating.' },
+  { number: '02', icon: Lightbulb, title: 'Design the whole system', copy: 'Think through data, retrieval, APIs, interfaces, permissions and failure states together.' },
+  { number: '03', icon: Code2, title: 'Ship, test, improve', copy: 'Turn ideas into usable software, validate the important paths and keep iterating.' },
 ];
 
 export default function About() {
