@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Alchemist monogram">
+  <defs>
+    <linearGradient id="bg" x1="7" y1="5" x2="57" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111b2b"/>
+      <stop offset="1" stop-color="#080b16"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="16" y1="45" x2="47" y2="16" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67e8f9"/>
+      <stop offset=".58" stop-color="#8be9ef"/>
+      <stop offset="1" stop-color="#c4a5fd"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#bg)" stroke="#365065" stroke-width="1.5"/>
+  <path d="M17.5 45.5 30.9 17.5c.4-.9 1.7-.9 2.1 0l13.5 28" fill="none" stroke="url(#mark)" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.8 35.8h16.5" fill="none" stroke="url(#mark)" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="45.8" cy="17.3" r="3.1" fill="#c4a5fd"/>
+  <circle cx="45.8" cy="17.3" r="5.9" stroke="#c4a5fd" stroke-opacity=".25" stroke-width="1"/>
+</svg>
