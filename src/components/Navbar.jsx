@@ -25,7 +25,7 @@ export default function Navbar() {
     <header className="site-header">
       <nav className="nav-wrap" aria-label="Main navigation">
         <a href="#home" className="brand" onClick={close} aria-label="Alchemist Studio home">
-          <span className="brand-mark">A<span>.</span></span>
+          <span className="brand-mark">A</span>
           <span className="brand-copy"><strong>ALCHEMIST</strong><small>ENGINEERING NOTES</small></span>
         </a>
         <div className="nav-links">
