@@ -158,7 +158,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .system-node strong { color: #fff; font-size: 10px; letter-spacing: .03em; }
 .system-node small { color: #aab2bf; font-size: 8px; }
 .node-one { top: 12px; left: 0; }
-.node-two { top: 91px; left: 50%; transform: translateX(-50%); border-color: rgba(146,164,255,.42); background: #2b3650; }
+.node-two { top: 91px; left: calc(50% - 58px); border-color: rgba(146,164,255,.42); background: #2b3650; }
 .node-three { right: 0; bottom: 6px; }
 .system-core {
   position: absolute; z-index: 3; left: 50%; top: 51%; transform: translate(-50%,-50%);
@@ -405,7 +405,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .experience-layout { grid-template-columns: 1fr; }
   .community-panel { max-width: none; }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {\n  .hero-layout { grid-template-columns: 1fr; gap: 32px; }\n  .hero-copy { max-width: 720px; }\n  .hero-visual { width: 100%; max-width: 600px; justify-self: center; }\n}\n@media (max-width: 760px) {
   .page-container, .nav-wrap { width: min(100% - 38px, 620px); }
   .nav-wrap { min-height: 68px; }
   .nav-links, .nav-contact { display: none; }
