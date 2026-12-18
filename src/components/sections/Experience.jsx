@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { BriefcaseBusiness, Users } from 'lucide-react';
+import { ArrowUpRight, BriefcaseBusiness, Users } from 'lucide-react';
 
 const roles = [
   { period: 'JUL — AUG 2026', type: 'INTERNSHIP', title: 'Full Stack Developer Intern', company: 'BYAMN · Byamn LMS', description: 'Built and merged a paginated, searchable admin REST API in a Next.js, TypeScript and MongoDB learning platform. Worked with role-based authorization, feature branches and code review.' },
