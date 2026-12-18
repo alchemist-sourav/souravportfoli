@@ -40,9 +40,10 @@ export default function Hero() {
           <div className="visual-heading">From a messy problem<br />to a <em>working system.</em></div>
           <div className="system-map">
             <svg className="system-connectors" viewBox="0 0 520 250" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M106 54 C170 54 165 124 226 124 S286 54 348 54 S410 124 464 124" />
-              <path d="M106 196 C170 196 165 124 226 124 S286 196 348 196 S410 124 464 124" />
-              <path className="connector-dash" d="M106 54 C170 54 165 124 226 124 S286 54 348 54 S410 124 464 124" />
+              <path d="M116 48 C158 48 190 72 232 108" />
+              <path d="M404 48 C362 48 330 72 288 108" />
+              <path d="M116 198 C158 198 190 170 232 138" />
+              <path className="connector-dash" d="M116 48 C180 48 196 124 260 124 C324 124 340 48 404 48" />
             </svg>
             {nodes.map((node, index) => (
               <motion.div key={node.id} className={`system-node ${node.className}`} initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : .38 + index * .12, duration: .45 }}>
@@ -54,7 +55,7 @@ export default function Hero() {
             <div className="system-orbit orbit-b" />
           </div>
           <div className="visual-footer"><span>RAG / LLMs / AGENTS / APIS</span><span className="visual-signal"><i /> SYSTEMS THINKING, ALWAYS</span></div>
-          <div className="visual-sticker">IDEAS<br /><b>INTO</b><br />IMPACT.</div>
+          
         </motion.div>
       </div>
 
