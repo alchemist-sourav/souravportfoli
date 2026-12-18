@@ -18,7 +18,7 @@ export default function Experience() {
     <section id="experience" className="section-padding">
       <div className="mx-auto max-w-5xl">
         <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .35 }} className="mb-9">
-          <p className="eyebrow">04 / Experience</p><h2 className="section-heading">Work & community<span className="text-cyan-300">.</span></h2><p className="muted-copy mt-3 max-w-2xl text-sm leading-6">Engineering internships and community roles that have shaped my approach to building products.</p>
+          <p className="eyebrow">03 / Experience</p><h2 className="section-heading">Work & community<span className="text-cyan-300">.</span></h2><p className="muted-copy mt-3 max-w-2xl text-sm leading-6">Engineering internships and community roles that have shaped my approach to building products.</p>
         </motion.div>
         <div className="space-y-2.5">
           {experiences.map((item, index) => { const Icon = item.icon; return <motion.article key={item.title + item.company} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .28, delay: index * .025 }} className="glass-card grid gap-3 p-4 sm:grid-cols-[170px_1fr] sm:gap-6 sm:p-5">
