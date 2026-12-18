@@ -52,7 +52,7 @@ const Contact = () => {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25/25 bg-cyan-300/[.07] px-4 py-2.5 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-300/[.12]">View résumé <ArrowUpRight size={14} /></a>
+          <a href="mailto:souravs51380@gmail.com?subject=Resume%20request" className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.07] px-4 py-2.5 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-300/[.12]">Request résumé <ArrowUpRight size={14} /></a>
             <a aria-label="GitHub" href="https://github.com/alchemist-sourav" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-slate-300 transition-all hover:border-cyan-300/25 hover:text-cyan-300"><Github size={18} /></a>
             <a aria-label="LinkedIn" href="https://www.linkedin.com/in/souravalchemist" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-slate-300 transition-all hover:border-cyan-300/25 hover:text-cyan-300"><Linkedin size={18} /></a>
             <a aria-label="Bitsbee digital profile" href="https://bitsb.ee/sourav.s" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-slate-300 transition-all hover:border-cyan-300/25 hover:text-cyan-300"><Link2 size={18} /></a>
@@ -68,17 +68,17 @@ const Contact = () => {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
               <label className="block text-xs font-medium text-slate-300">Your name
-                <input name="name" type="text" autoComplete="name" required placeholder="Name" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/25/50" />
+                <input name="name" type="text" autoComplete="name" required placeholder="Name" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
               </label>
               <label className="block text-xs font-medium text-slate-300">Email address
-                <input name="email" type="email" autoComplete="email" required placeholder="you@example.com" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/25/50" />
+                <input name="email" type="email" autoComplete="email" required placeholder="you@example.com" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
               </label>
             </div>
             <label className="block text-xs font-medium text-slate-300">Subject
-              <input name="subject" type="text" required placeholder="What would you like to discuss?" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/25/50" />
+              <input name="subject" type="text" required placeholder="What would you like to discuss?" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
             </label>
             <label className="block text-xs font-medium text-slate-300">Message
-              <textarea name="message" rows="5" required placeholder="Tell me a little about it..." className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm leading-6 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/25/50" />
+              <textarea name="message" rows="5" required placeholder="Tell me a little about it..." className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm leading-6 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
             </label>
             <button type="submit" className="btn-primary w-full justify-between">
               Open email draft <ArrowUpRight size={17} />
