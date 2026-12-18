@@ -405,7 +405,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .experience-layout { grid-template-columns: 1fr; }
   .community-panel { max-width: none; }
 }
-@media (max-width: 900px) {\n  .hero-layout { grid-template-columns: 1fr; gap: 32px; }\n  .hero-copy { max-width: 720px; }\n  .hero-visual { width: 100%; max-width: 600px; justify-self: center; }\n}\n@media (max-width: 760px) {
+@media (max-width: 900px) {
+  .hero-layout { grid-template-columns: 1fr; gap: 32px; }
+  .hero-copy { max-width: 720px; }
+  .hero-visual { width: 100%; max-width: 600px; justify-self: center; }
+}
+@media (max-width: 760px) {
   .page-container, .nav-wrap { width: min(100% - 38px, 620px); }
   .nav-wrap { min-height: 68px; }
   .nav-links, .nav-contact { display: none; }
