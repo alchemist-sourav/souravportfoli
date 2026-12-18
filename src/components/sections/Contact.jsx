@@ -32,11 +32,11 @@ const Contact = () => {
     <section id="contact" className="section-padding border-t border-white/10">
       <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
         <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="eyebrow">07 / Get in touch</p>
-          <h2 className="text-5xl font-semibold leading-[1.04] tracking-[-.055em] md:text-6xl">Have a good idea?<br /><span className="text-cyan-300">Let’s build it.</span></h2>
-          <p className="mt-6 max-w-md text-base leading-8 text-slate-500">Open to thoughtful collaborations, developer opportunities and conversations about AI, software and product building.</p>
+          <p className="eyebrow">05 / Contact</p>
+          <h2 className="text-3xl font-semibold leading-[1.1] tracking-[-.04em] sm:text-4xl">Have a good idea?<br /><span className="text-cyan-300">Let’s build it.</span></h2>
+          <p className="mt-4 max-w-md text-sm leading-7 text-slate-500">Open to thoughtful collaborations, developer opportunities and conversations about AI, software and product building.</p>
 
-          <div className="mt-10 space-y-5">
+          <div className="mt-7 space-y-4">
             <button type="button" onClick={copyEmail} className="group flex items-center gap-3 text-left">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[.035] text-cyan-300"><Mail size={18} /></span>
               <span>
@@ -51,7 +51,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">
           <a href="mailto:souravs51380@gmail.com?subject=Resume%20request" className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.07] px-4 py-2.5 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-300/[.12]">Request résumé <ArrowUpRight size={14} /></a>
             <a aria-label="GitHub" href="https://github.com/alchemist-sourav" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-slate-300 transition-all hover:border-cyan-300/25 hover:text-cyan-300"><Github size={18} /></a>
             <a aria-label="LinkedIn" href="https://www.linkedin.com/in/souravalchemist" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-slate-300 transition-all hover:border-cyan-300/25 hover:text-cyan-300"><Linkedin size={18} /></a>
@@ -60,15 +60,15 @@ const Contact = () => {
           <p aria-live="polite" className="mt-3 min-h-5 text-xs text-cyan-300">{copied ? 'Email address copied.' : ''}</p>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: .12 }} className="glass-card p-6 md:p-9">
-          <div className="mb-7">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: .12 }} className="glass-card p-5 sm:p-6">
+          <div className="mb-5">
             <p className="text-sm font-semibold text-slate-200">Send a message</p>
             <p className="mt-1 text-xs leading-6 text-slate-500">This opens your email app with the message pre-filled. Nothing is sent automatically.</p>
           </div>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-xs font-medium text-slate-300">Your name
-                <input name="name" type="text" autoComplete="name" required placeholder="Name" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
+                <input name="name" type="text" autoComplete="name" required placeholder="Name" className="mt-2 w-full rounded-lg border border-white/10 bg-white/[.025] px-3.5 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
               </label>
               <label className="block text-xs font-medium text-slate-300">Email address
                 <input name="email" type="email" autoComplete="email" required placeholder="you@example.com" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
@@ -78,7 +78,7 @@ const Contact = () => {
               <input name="subject" type="text" required placeholder="What would you like to discuss?" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
             </label>
             <label className="block text-xs font-medium text-slate-300">Message
-              <textarea name="message" rows="5" required placeholder="Tell me a little about it..." className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-white/[.035] px-4 py-3.5 text-sm leading-6 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
+              <textarea name="message" rows="5" required placeholder="Tell me a little about it..." className="mt-2 w-full resize-y rounded-lg border border-white/10 bg-white/[.025] px-3.5 py-3 text-sm leading-6 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-cyan-300/50" />
             </label>
             <button type="submit" className="btn-primary w-full justify-between">
               Open email draft <ArrowUpRight size={17} />
