@@ -5,68 +5,68 @@
 :root {
   color-scheme: dark;
   --page: #070812;
-  --surface: #0d1020;
-  --surface-raised: #12172b;
-  --line: rgba(0, 240, 255, .16);
-  --muted: #96a3bd;
-  --accent: #00e5ff;
-  --accent-bright: #ff3bd4;
+  --panel: #0b1020;
+  --panel-raised: #10172a;
+  --accent: #67e8f9;
+  --accent-alt: #c4a5fd;
+  --muted: #94a3b8;
 }
-html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--page);
+}
 body {
-  @apply font-sans overflow-x-hidden antialiased;
-  color: #edf4ff;
+  @apply overflow-x-hidden antialiased;
+  margin: 0;
+  color: #e7edf7;
   background:
-    radial-gradient(ellipse at 78% 4%, rgba(0,229,255,.10), transparent 34%),
-    radial-gradient(ellipse at 15% 30%, rgba(255,59,212,.085), transparent 32%),
-    radial-gradient(ellipse at 50% 100%, rgba(110,75,255,.07), transparent 40%),
+    radial-gradient(ellipse at 82% 6%, rgba(34, 211, 238, .055), transparent 28rem),
+    radial-gradient(ellipse at 8% 22%, rgba(167, 139, 250, .045), transparent 26rem),
     var(--page);
+  font-family: "General Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 body, button, input, textarea, a { -webkit-tap-highlight-color: transparent; }
-h1,h2,h3,h4,h5,h6 { @apply font-medium tracking-tight; color: #f4f8ff; }
+h1, h2, h3, h4, h5, h6 { @apply font-medium tracking-tight; color: #f4f7fc; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
-::selection { background: rgba(0,229,255,.25); color: #fff; }
+::selection { background: rgba(103, 232, 249, .22); color: #fff; }
+
 @layer components {
   .glass-card {
     position: relative;
-    background: linear-gradient(145deg, rgba(15,20,39,.96), rgba(8,11,24,.94));
-    border: 1px solid rgba(0,229,255,.14);
-    @apply rounded-3xl transition-all duration-300;
-    box-shadow: 0 16px 52px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035);
+    background: rgba(11, 16, 32, .82);
+    border: 1px solid rgba(148, 163, 184, .12);
+    @apply rounded-2xl transition-colors duration-200;
   }
-  .glass-card::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(120deg, rgba(0,229,255,.035), transparent 36%, rgba(255,59,212,.025));
-  }
-  .glass-card:hover {
-    border-color: rgba(0,229,255,.42);
-    box-shadow: 0 20px 65px rgba(0,0,0,.36), 0 0 26px rgba(0,229,255,.08), inset 0 1px 0 rgba(255,255,255,.05);
-    transform: translateY(-3px);
-  }
+  .glass-card:hover { border-color: rgba(103, 232, 249, .28); }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-all duration-300;
-    color: #031014; background: linear-gradient(105deg, #00e5ff, #65ffe0); box-shadow: 0 0 24px rgba(0,229,255,.18);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors duration-200;
+    color: #061018;
+    background: #67e8f9;
   }
-  .btn-primary:hover { background: linear-gradient(105deg, #ff3bd4, #a78bfa); box-shadow: 0 0 28px rgba(255,59,212,.22); transform: translateY(-2px); }
+  .btn-primary:hover { background: #a5f3fc; }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-medium transition-all duration-300;
-    color: #e8f1ff; border: 1px solid rgba(0,229,255,.22); background: rgba(12,18,35,.72);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border px-5 py-3 text-sm font-medium transition-colors duration-200;
+    color: #dbeafe;
+    border-color: rgba(148, 163, 184, .2);
+    background: rgba(15, 23, 42, .45);
   }
-  .btn-secondary:hover { color: #00e5ff; border-color: rgba(0,229,255,.55); background: rgba(0,229,255,.07); }
-  .section-padding { @apply mx-auto w-full max-w-[1240px] px-6 py-20 md:px-10 md:py-28; }
-  .eyebrow { @apply mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em]; color: #00e5ff; }
-  .section-heading { @apply text-4xl font-semibold leading-[1.08] tracking-[-.045em] md:text-5xl; color: #f4f8ff; }
-  .muted-copy { color: #96a3bd; }
+  .btn-secondary:hover { border-color: rgba(103, 232, 249, .35); color: #a5f3fc; }
+  .section-padding { @apply mx-auto w-full max-w-6xl px-5 py-16 sm:px-7 md:py-20; }
+  .eyebrow { @apply mb-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.16em]; color: #67e8f9; }
+  .section-heading { @apply text-[2rem] font-semibold leading-[1.12] tracking-[-.035em] sm:text-[2.25rem] md:text-[2.65rem]; color: #f4f7fc; }
+  .muted-copy { color: #94a3b8; }
 }
-.noise-overlay {
-  position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .13;
-  background-image: linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.035) 1px, transparent 1px);
-  background-size: 56px 56px; mask-image: linear-gradient(to bottom, black, transparent 82%);
-}
-.noise-overlay::after { content: ""; position: absolute; inset: 0; opacity: .24; background: repeating-linear-gradient(to bottom, transparent 0, rgba(255,255,255,.035) 1px, transparent 3px); }
-::-webkit-scrollbar { width: 8px; }
+
+::-webkit-scrollbar { width: 7px; }
 ::-webkit-scrollbar-track { background: #070812; }
-::-webkit-scrollbar-thumb { background: #17424d; border-radius: 99px; }
-:focus-visible { outline: 2px solid #00e5ff; outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+::-webkit-scrollbar-thumb { background: #263448; border-radius: 99px; }
+:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 76px; }
+}
