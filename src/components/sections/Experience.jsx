@@ -1,32 +1,45 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase, Users } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, BriefcaseBusiness, Users } from 'lucide-react';
 
-const experiences = [
-  { type: 'Internship', icon: Briefcase, title: 'Full Stack Developer Intern', company: 'BYAMN (Byamn LMS)', period: 'Jul 2026 — Aug 2026', description: 'Built a paginated, searchable admin REST API in a Next.js, TypeScript and MongoDB learning platform. Worked on admin-only authorization, feature branches, pull requests and code review.' },
-  { type: 'Internship', icon: Briefcase, title: 'Data Science Intern', company: 'Zetheta Algorithms', period: 'May 2026 — Jul 2026', description: 'Built analytics applications for AI-powered infrastructure and supply-chain use cases using FastAPI, scikit-learn and XGBoost, with React dashboards.' },
-  { type: 'Internship', icon: Briefcase, title: 'Web Developer', company: 'Future Interns', period: 'May 2026 — Jun 2026', description: 'Developed full-stack web applications with React, Node.js and REST APIs.' },
-  { type: 'Leadership', icon: Users, title: 'Tech Lead', company: 'CFRA · CEK Karunagappally', period: 'Jul 2026 — Present', description: 'Technical leadership role supporting student engineering initiatives.' },
-  { type: 'Community', icon: Users, title: 'Web Lead', company: 'TinkerHub CEK Karunagappally', period: 'Jul 2025 — May 2026', description: 'Maintained web interfaces for a 100+ member student tech community and collaborated on technical events.' },
-  { type: 'Community', icon: Users, title: 'Creative Lead', company: 'MuLearn.KNP', period: 'Jan 2026 — Present', description: 'Contributed creative direction and communication for a student technology community.' },
+const roles = [
+  { period: 'JUL — AUG 2026', type: 'INTERNSHIP', title: 'Full Stack Developer Intern', company: 'BYAMN · Byamn LMS', description: 'Built and merged a paginated, searchable admin REST API in a Next.js, TypeScript and MongoDB learning platform. Worked with role-based authorization, feature branches and code review.' },
+  { period: 'MAY — JUL 2026', type: 'INTERNSHIP', title: 'Data Science Intern', company: 'Zetheta Algorithms', description: 'Built data-driven analytics applications for AI-powered infrastructure and supply-chain use cases using FastAPI, scikit-learn and XGBoost, with React dashboards.' },
+  { period: 'MAY — JUN 2026', type: 'INTERNSHIP', title: 'Web Developer', company: 'Future Interns', description: 'Developed full-stack web applications with React, Node.js and REST APIs, connecting frontend interfaces to backend services.' },
+  { period: 'MAY — JUL 2026', type: 'INTERNSHIP', title: 'Data Science Intern', company: 'The Skybrisk', description: 'Data science internship listed in my professional profile.' },
 ];
 
-const credentials = ['BCG · Data Science Simulation', 'Deloitte · Data Analytics Simulation', 'Skyscanner · Front-End Engineering', 'Gridlock Hackathon 2.0'];
+const communities = [
+  { role: 'Tech Lead', group: 'CFRA · CEK Karunagappally', time: '2026 — Present' },
+  { role: 'Web Lead', group: 'TinkerHub · CEK Karunagappally', time: '2025 — 2026' },
+  { role: 'Creative Lead', group: 'MuLearn.KNP', time: '2026 — Present' },
+];
 
 export default function Experience() {
+  const reduceMotion = useReducedMotion();
   return (
-    <section id="experience" className="section-padding">
-      <div className="mx-auto max-w-5xl">
-        <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .35 }} className="mb-9">
-          <p className="eyebrow">03 / Experience</p><h2 className="section-heading">Work & community<span className="text-cyan-300">.</span></h2><p className="muted-copy mt-3 max-w-2xl text-sm leading-6">Engineering internships and community roles that have shaped my approach to building products.</p>
-        </motion.div>
-        <div className="space-y-2.5">
-          {experiences.map((item, index) => { const Icon = item.icon; return <motion.article key={item.title + item.company} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .28, delay: index * .025 }} className="glass-card grid gap-3 p-4 sm:grid-cols-[170px_1fr] sm:gap-6 sm:p-5">
-            <div><p className="font-mono text-[10px] text-cyan-200">{item.period}</p><p className="mt-1 text-xs font-medium text-slate-400">{item.company}</p></div>
-            <div className="flex items-start gap-3"><span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/10 text-slate-400"><Icon size={14} /></span><div><h3 className="text-sm font-semibold text-slate-100">{item.title}</h3><p className="mt-1.5 text-[13px] leading-6 text-slate-400">{item.description}</p></div></div>
-          </motion.article>; })}
+    <section id="experience" className="section-block experience-section">
+      <div className="page-container">
+        <div className="section-intro section-intro--tight">
+          <div><p className="section-kicker">03 / THE JOURNEY</p><h2 className="section-title">Learning by<br /><em>building with people.</em></h2></div>
+          <p className="section-intro-copy">Internships, team projects and technical communities have given me a practical view of how software gets built, reviewed and shipped.</p>
         </div>
-        <div className="mt-5 rounded-xl border border-white/[.08] bg-white/[.02] p-4"><p className="text-[10px] font-semibold uppercase tracking-[.14em] text-slate-500">Certifications & milestones</p><div className="mt-3 flex flex-wrap gap-2">{credentials.map((item) => <span key={item} className="rounded-md border border-white/[.08] px-2.5 py-1.5 text-[10px] text-slate-400">{item}</span>)}</div></div>
+        <div className="experience-layout">
+          <div className="experience-list">
+            {roles.map((item, index) => (
+              <motion.article key={item.company} className="experience-row" initial={reduceMotion ? false : { opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .32, delay: reduceMotion ? 0 : index * .04 }}>
+                <div className="experience-period"><span>{item.period}</span><small>{item.type}</small></div>
+                <div className="experience-detail"><div className="experience-heading"><h3>{item.title}</h3><BriefcaseBusiness size={16} /></div><strong>{item.company}</strong><p>{item.description}</p></div>
+              </motion.article>
+            ))}
+          </div>
+          <aside className="community-panel">
+            <div className="community-heading"><Users size={18} /><span>COMMUNITY & LEADERSHIP</span></div>
+            <p>Good engineering gets better when it’s shared.</p>
+            {communities.map((item) => <div className="community-row" key={item.group}><div><strong>{item.role}</strong><span>{item.group}</span></div><small>{item.time}</small></div>)}
+            <a href="https://www.linkedin.com/in/souravalchemist" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <ArrowUpRight size={14} /></a>
+          </aside>
+        </div>
       </div>
     </section>
   );
