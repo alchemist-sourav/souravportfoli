@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, BriefcaseBusiness, Users } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Users } from 'lucide-react';
 
 const roles = [
   { period: 'JUL — AUG 2026', type: 'INTERNSHIP', title: 'Full Stack Developer Intern', company: 'BYAMN · Byamn LMS', description: 'Built and merged a paginated, searchable admin REST API in a Next.js, TypeScript and MongoDB learning platform. Worked with role-based authorization, feature branches and code review.' },
@@ -29,7 +29,7 @@ export default function Experience() {
             {roles.map((item, index) => (
               <motion.article key={item.company} className="experience-row" initial={reduceMotion ? false : { opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .32, delay: reduceMotion ? 0 : index * .04 }}>
                 <div className="experience-period"><span>{item.period}</span><small>{item.type}</small></div>
-                <div className="experience-detail"><div className="experience-heading"><h3>{item.title}</h3><BriefcaseBusiness size={16} /></div><strong>{item.company}</strong><p>{item.description}</p></div>
+                <div className="experience-detail"><div className="experience-heading"><h3>{item.title}</h3><Briefcase size={16} /></div><strong>{item.company}</strong><p>{item.description}</p></div>
               </motion.article>
             ))}
           </div>
